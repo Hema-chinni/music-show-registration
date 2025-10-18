@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harmonia: Annual Music Show</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+      background: url('https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      position: relative;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.65);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      margin-bottom: 50px;
+      transition: transform 0.3s ease;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background-color: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      margin: 20px auto;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-top: 15px;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-img-top {
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-img-top {
+      transform: scale(1.05);
+    }
+
+    /* Darker description text for visibility */
+    .card-text {
+      color: #1b1b1b;
+      font-weight: 500;
+    }
+
+    .section-title {
+      color: #ffc107;
+    }
+
+    hr {
+      border-top: 2px solid #ffc107;
+    }
+
+    #successMessage {
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    #successMessage.show {
+      display: block;
+      opacity: 1;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #ffc107;
+      opacity: 0.8;
+      animation: fall 2s linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      100% {
+        transform: translateY(300px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-md navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img src="https://avatars.githubusercontent.com/u/111624137?s=280&v=4" width="50" height="50" alt="Logo" />
+        Harmonia
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#instruments">Instruments</a></li>
+          <li class="nav-item"><a class="nav-link" href="#registration">Registration</a></li>
+        </ul>
+
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+          <li class="nav-item">
+            <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+          </li>
+          <li class="nav-item">
+            <a href="#queries" class="btn btn-outline-light">Queries</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title" id="loginModalLabel">Login to Harmonia 🎵</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm">
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email address</label>
+              <input type="email" class="form-control" id="loginEmail" placeholder="Enter email" required>
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="loginPassword" placeholder="Enter password" required>
+            </div>
+            <div id="loginError" class="text-danger mb-2"></div>
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <small class="text-muted">Not registered? <a href="#registration" data-bs-dismiss="modal">Sign Up</a></small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container hero">
+    <h1>Harmonia: Annual Music Show 🎵</h1>
+    <p>Learn about musical instruments and register to participate in the grand music show!</p>
+    <a href="#instruments" class="btn btn-warning btn-lg mt-3">Explore Instruments</a>
+  </div>
+
+  <div class="container mt-5 overlay" id="instruments">
+    <div class="text-center mb-4">
+      <h2 class="display-6 fw-bold section-title">🎵 Learn Musical Instruments</h2>
+      <p class="lead text-light">Prepare to join our music show by getting familiar with popular instruments.</p>
+      <hr class="my-4">
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      <div class="col">
+        <div class="card h-100">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.7H-I-Hq94RPHZXXKmbZR0gHaFX?cb=12ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+            class="card-img-top" alt="Guitar">
+          <div class="card-body">
+            <h5 class="card-title text-warning">Guitar</h5>
+            <p class="card-text">A string instrument played by strumming or plucking. Widely used in rock, pop, and classical music.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.V2qfgGP_LVLvn072OSh8EQHaFQ?cb=12ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+            class="card-img-top" alt="Drums">
+          <div class="card-body">
+            <h5 class="card-title text-warning">Drums</h5>
+            <p class="card-text">Percussion instrument that keeps rhythm in bands and orchestras.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100">
+          <img src="https://thvnext.bing.com/th/id/OIP.LZbJ5UkQ1jd21Wyqa-p-VwHaE8?w=267&h=180&c=7&r=0&o=7&cb=12&dpr=1.5&pid=1.7&rm=3&ucfimg=1"
+            class="card-img-top" alt="Flute">
+          <div class="card-body">
+            <h5 class="card-title text-warning">Flute</h5>
+            <p class="card-text">Woodwind instrument with a sweet and melodious sound.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="#registration" class="btn btn-warning btn-lg">Register Now</a>
+    </div>
+  </div>
+
+  <div class="container mt-5 overlay" id="registration">
+    <h2 class="text-center mb-4">🎶 Registration Form</h2>
+    <form id="registrationForm">
+      <div class="mb-3">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" placeholder="Enter password" required>
+      </div>
+      <div class="mb-3">
+        <label for="confirm-password" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" id="confirm-password" placeholder="Confirm password" required>
+        <div class="form-text text-danger" id="passwordError"></div>
+      </div>
+      <div class="mb-3">
+        <label for="mobile" class="form-label">Mobile Number</label>
+        <input type="tel" class="form-control" id="mobile" placeholder="Enter mobile number" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Submit Registration</button>
+    </form>
+
+    <div id="successMessage" class="alert alert-success mt-4">
+      <h4 class="alert-heading">Registration Successful! 🎉</h4>
+      <p id="userDetails"></p>
+      <hr>
+      <p class="mb-0">Thank you for registering. We will contact you soon!</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+
+    loginForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      loginError.textContent = '';
+
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      const demoEmail = 'demo@harmonia.com';
+      const demoPassword = '123456';
+
+      if (email === demoEmail && password === demoPassword) {
+        alert('Login successful! Welcome to Harmonia 🎵');
+        const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+        loginModal.hide();
+      } else {
+        loginError.textContent = 'Invalid email or password!';
+      }
+    });
+
+    const form = document.getElementById('registrationForm');
+    const successMessage = document.getElementById('successMessage');
+    const userDetails = document.getElementById('userDetails');
+    const passwordError = document.getElementById('passwordError');
+
+    function createConfetti() {
+      for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 2000);
+      }
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      passwordError.textContent = '';
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm-password').value;
+
+      if (password !== confirm) {
+        passwordError.textContent = 'Passwords do not match!';
+        return;
+      }
+
+      successMessage.classList.add('show');
+      userDetails.innerHTML = `Name: ${document.getElementById('name').value}<br>Email: ${document.getElementById('email').value}<br>Mobile: ${document.getElementById('mobile').value}`;
+      createConfetti();
+      form.reset();
+    });
+  </script>
+</body>
+
+</html>
